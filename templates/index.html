@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Flask Academy</title>
+
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" 
+        integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+    </head>
+    <body>
+        <div class="container py-5">
+            <header class="mb-5">
+                <h1 class="text-center text-warning fw-bold display-4">
+                    <i class="bi bi-mortarboard-fill"></i> Flask Academy
+                </h1>
+                <p class="text-center text-muted">Gestión de Cursos y Aprendizaje</p>
+            </header>
+
+            <main>
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <div class="card border-0 shadow-sm bg-primary bg-opacity-10">
+                            <div class="card-body text-center">
+                                <h3 class="text-primary fw-bold">{{ courses|length }}</h3>
+                                <p class="mb-0 text-muted">Cursos Disponibles</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card border-0 shadow-sm bg-success bg-opacity-10">
+                            <div class="card-body text-center">
+                                <h3 class="text-success fw-bold">100%</h3>
+                                <p class="mb-0 text-muted">Conectado a MySQL</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card border-0 shadow-sm bg-warning bg-opacity-10">
+                            <div class="card-body text-center">
+                                <h3 class="text-warning fw-bold">API</h3>
+                                <p class="mb-0 text-muted">REST Activa</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card border-0 shadow">
+                    <div class="card-header bg-transparent border-bottom-0 pt-4 px-4">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h4 class="mb-0 fw-bold text-warning">
+                                <i class="bi bi-book"></i> Catálogo de Cursos
+                            </h4>
+                            <a href="/add-course" class="btn btn-warning btn-sm">
+                                <i class="bi bi-plus-circle"></i> Nuevo Curso
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-body p-4">
+                        {% if courses %}
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th scope="col" class="text-center" style="width: 60px;">#</th>
+                                        <th scope="col">Nombre del Curso</th>
+                                        <th scope="col">Detalles</th>
+                                        <th scope="col" class="text-center" style="width: 150px;">Estado</th>
+                                        <th scope="col" class="text-center" style="width: 150px;">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for course in courses %}
+                                    <tr>
+                                        <td class="text-center">
+                                            <span class="badge bg-primary rounded-circle p-2">{{ course.id_course }}</span>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="bg-warning bg-opacity-25 rounded p-2 me-2">
+                                                    <i class="bi bi-journal-code text-warning"></i>
+                                                </div>
+                                                <strong>{{ course.name }}</strong>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="text-muted">
+                                                <strong>Instructor:</strong> {{ course.instructor }} | 
+                                                <strong>Duración:</strong> {{ course.duration }} hrs
+                                            </span>
+                                        </td>
+                                        <td class="text-center">
+                                            <span class="badge bg-success">Activo</span>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="btn-group btn-group-sm" role="group">
+                                                <button class="btn btn-outline-primary" title="Ver">
+                                                    <i class="bi bi-eye"></i>
+                                                </button>
+                                                <a href="{{ url_for('edit_course', course_id=course.id_course) }}" class="btn btn-outline-warning" title="Editar">
+                                                    <i class="bi bi-pencil"></i>
+                                                </a>
+                                                <form action="{{ url_for('delete_course', course_id=course.id_course) }}" method="POST" style="display: inline;" onsubmit="return confirm('¿Estás seguro de eliminar el curso {{ course.name }}?');">
+                                                    <button type="submit" class="btn btn-outline-danger btn-sm" title="Eliminar">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        {% else %}
+                        <div class="text-center py-5">
+                            <i class="bi bi-inbox display-1 text-muted"></i>
+                            <h5 class="text-muted mt-3">No hay cursos disponibles</h5>
+                            <p class="text-muted">Agrega tu primer curso para comenzar</p>
+                            <a href="/add-course" class="btn btn-warning mt-2">
+                                <i class="bi bi-plus-circle"></i> Crear Primer Curso
+                            </a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Información adicional -->
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body">
+                                <h6 class="fw-bold text-warning mb-3">
+                                    <i class="bi bi-info-circle"></i> Estado del Sistema
+                                </h6>
+                                <ul class="list-unstyled mb-0">
+                                    <li class="mb-2">
+                                        <i class="bi bi-check-circle-fill text-success"></i> 
+                                        Flask funcionando correctamente
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="bi bi-check-circle-fill text-success"></i> 
+                                        MySQL conectado
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="bi bi-check-circle-fill text-success"></i> 
+                                        SQLAlchemy activo
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-check-circle-fill text-success"></i> 
+                                        Migraciones aplicadas
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body">
+                                <h6 class="fw-bold text-warning mb-3">
+                                    <i class="bi bi-rocket"></i> Próximas Funcionalidades
+                                </h6>
+                                <ul class="list-unstyled mb-0">
+                                    <li class="mb-2">
+                                        <i class="bi bi-square text-muted"></i> 
+                                        API RESTful completa
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="bi bi-square text-muted"></i> 
+                                        Sistema de autenticación
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="bi bi-square text-muted"></i> 
+                                        Gestión de estudiantes
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-square text-muted"></i> 
+                                        Dashboard de estadísticas
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <footer class="text-center text-muted mt-5 pt-4 border-top">
+                <p class="mb-0">
+                    <i class="bi bi-code-slash"></i> 
+                    Flask Academy © 2024 - Desarrollado con Flask y Bootstrap 5
+                </p>
+            </footer>
+        </div>
+
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    </body>
+</html>

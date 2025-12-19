@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Editar Curso - Flask Academy</title>
+
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" 
+        integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+    </head>
+    <body>
+        <div class="container py-5">
+            <header class="mb-5">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h1 class="text-warning fw-bold display-5">
+                            <i class="bi bi-pencil-square"></i> Editar Curso
+                        </h1>
+                        <p class="text-muted mb-0">Modifica la información del curso</p>
+                    </div>
+                    <a href="/" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Volver
+                    </a>
+                </div>
+            </header>
+
+            <main>
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <!-- Alerta informativa -->
+                        <div class="alert alert-info border-0 shadow-sm mb-4" role="alert">
+                            <i class="bi bi-info-circle-fill"></i>
+                            Estás editando el curso <strong>{{ course.name }}</strong>
+                        </div>
+
+                        <div class="card border-0 shadow">
+                            <div class="card-body p-4 p-md-5">
+                                <!-- Formulario -->
+                                <form action="/edit-course/{{ course.id_course }}" method="POST">
+                                    {{ form.hidden_tag() }}
+                                    
+                                    <!-- Nombre del Curso -->
+                                    <div class="mb-4">
+                                        <label for="name" class="form-label fw-bold">
+                                            <i class="bi bi-book-half text-warning"></i> Nombre del Curso
+                                            <span class="text-danger">*</span>
+                                        </label>
+                                        <input 
+                                            type="text" 
+                                            class="form-control form-control-lg" 
+                                            id="name" 
+                                            name="name" 
+                                            value="{{ course.name }}"
+                                            placeholder="Ej: Python Avanzado, Flask RESTful APIs..." 
+                                            required
+                                            maxlength="100">
+                                        <div class="form-text">
+                                            <i class="bi bi-info-circle"></i> Ingresa un nombre descriptivo para el curso
+                                        </div>
+                                    </div>
+
+                                    <!-- Instructor -->
+                                    <div class="mb-4">
+                                        <label for="instructor" class="form-label fw-bold">
+                                            <i class="bi bi-person-badge text-warning"></i> Instructor
+                                            <span class="text-danger">*</span>
+                                        </label>
+                                        <input 
+                                            type="text" 
+                                            class="form-control form-control-lg" 
+                                            id="instructor" 
+                                            name="instructor" 
+                                            value="{{ course.instructor }}"
+                                            placeholder="Ej: Dr. Juan Pérez, María García..." 
+                                            required
+                                            maxlength="100">
+                                        <div class="form-text">
+                                            <i class="bi bi-info-circle"></i> Nombre del instructor a cargo del curso
+                                        </div>
+                                    </div>
+
+                                    <!-- Duración -->
+                                    <div class="mb-4">
+                                        <label for="duration" class="form-label fw-bold">
+                                            <i class="bi bi-clock-history text-warning"></i> Duración (horas)
+                                            <span class="text-danger">*</span>
+                                        </label>
+                                        <input 
+                                            type="number" 
+                                            class="form-control form-control-lg" 
+                                            id="duration" 
+                                            name="duration" 
+                                            value="{{ course.duration }}"
+                                            placeholder="Ej: 40, 80, 120..." 
+                                            required
+                                            min="1"
+                                            max="1000"
+                                            step="0.5">
+                                        <div class="form-text">
+                                            <i class="bi bi-info-circle"></i> Duración total del curso en horas
+                                        </div>
+                                    </div>
+
+                                    <!-- Vista Previa -->
+                                    <div class="card bg-dark bg-opacity-25 border-warning border-opacity-25 mb-4">
+                                        <div class="card-body">
+                                            <h6 class="text-warning mb-3">
+                                                <i class="bi bi-eye"></i> Vista Previa
+                                            </h6>
+                                            <div class="d-flex align-items-start">
+                                                <div class="bg-warning bg-opacity-25 rounded p-3 me-3">
+                                                    <i class="bi bi-journal-code text-warning fs-4"></i>
+                                                </div>
+                                                <div class="flex-grow-1">
+                                                    <h5 class="mb-2" id="preview-name">{{ course.name }}</h5>
+                                                    <p class="text-muted mb-1">
+                                                        <i class="bi bi-person-badge"></i> 
+                                                        <strong>Instructor:</strong> 
+                                                        <span id="preview-instructor">{{ course.instructor }}</span>
+                                                    </p>
+                                                    <p class="text-muted mb-0">
+                                                        <i class="bi bi-clock"></i> 
+                                                        <strong>Duración:</strong> 
+                                                        <span id="preview-duration">{{ course.duration }} horas</span>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Botones de Acción -->
+                                    <div class="d-flex gap-2 justify-content-end">
+                                        <a href="/" class="btn btn-outline-secondary">
+                                            <i class="bi bi-x-circle"></i> Cancelar
+                                        </a>
+                                        <button type="reset" class="btn btn-outline-warning">
+                                            <i class="bi bi-arrow-counterclockwise"></i> Restaurar
+                                        </button>
+                                        <button type="submit" class="btn btn-warning">
+                                            <i class="bi bi-save"></i> Guardar Cambios
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Información del curso -->
+                        <div class="card border-0 shadow-sm mt-4">
+                            <div class="card-body">
+                                <h6 class="fw-bold text-warning mb-3">
+                                    <i class="bi bi-clipboard-data"></i> Información del Registro
+                                </h6>
+                                <ul class="list-unstyled mb-0">
+                                    <li class="mb-2">
+                                        <i class="bi bi-hash text-muted"></i> 
+                                        <strong>ID del Curso:</strong> {{ course.id_course }}
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="bi bi-calendar-plus text-muted"></i> 
+                                        <strong>Fecha de Creación:</strong> 
+                                        {{ course.created_at.strftime('%d/%m/%Y %H:%M') if course.created_at else 'No disponible' }}
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-pencil text-muted"></i> 
+                                        <strong>Última Modificación:</strong> 
+                                        {{ course.updated_at.strftime('%d/%m/%Y %H:%M') if course.updated_at else 'No disponible' }}
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <footer class="text-center text-muted mt-5 pt-4 border-top">
+                <p class="mb-0">
+                    <i class="bi bi-code-slash"></i> 
+                    Flask Academy © 2024 - Desarrollado con Flask y Bootstrap 5
+                </p>
+            </footer>
+        </div>
+
+        <!-- Bootstrap Icons -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+        <!-- Script para Vista Previa en Tiempo Real -->
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const nameInput = document.getElementById('name');
+                const instructorInput = document.getElementById('instructor');
+                const durationInput = document.getElementById('duration');
+                const previewName = document.getElementById('preview-name');
+                const previewInstructor = document.getElementById('preview-instructor');
+                const previewDuration = document.getElementById('preview-duration');
+
+                const originalName = nameInput.value;
+                const originalInstructor = instructorInput.value;
+                const originalDuration = durationInput.value;
+
+                // Actualizar nombre en vista previa
+                nameInput.addEventListener('input', function() {
+                    previewName.textContent = this.value || originalName;
+                });
+
+                // Actualizar instructor en vista previa
+                instructorInput.addEventListener('input', function() {
+                    previewInstructor.textContent = this.value || originalInstructor;
+                });
+
+                // Actualizar duración en vista previa
+                durationInput.addEventListener('input', function() {
+                    previewDuration.textContent = this.value ? this.value + ' horas' : originalDuration + ' horas';
+                });
+
+                // Restaurar valores originales al resetear
+                document.querySelector('button[type="reset"]').addEventListener('click', function() {
+                    setTimeout(() => {
+                        previewName.textContent = originalName;
+                        previewInstructor.textContent = originalInstructor;
+                        previewDuration.textContent = originalDuration + ' horas';
+                    }, 10);
+                });
+            });
+        </script>
+    </body>
+</html>
